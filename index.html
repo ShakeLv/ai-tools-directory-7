@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Tools Directory</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: #e5e7eb;
+    margin: 0;
+}
+
+header {
+    background: #111827;
+    padding: 20px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.search {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: none;
+}
+
+.card {
+    background: #1f2937;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+}
+
+.card a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.tag {
+    display: inline-block;
+    background: #374151;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-top: 5px;
+}
+</style>
+</head>
+<body>
+
+<header>AI Tools Directory</header>
+
+<div class="container">
+
+<input class="search" id="search" onkeyup="filterTools()" placeholder="Search AI tools...">
+
+<div id="tools">
+
+    <div class="card">
+        <a href="https://chat.openai.com" target="_blank">ChatGPT</a>
+        <p>AI chatbot for writing, coding, and learning.</p>
+        <span class="tag">Chatbot</span>
+    </div>
+
+    <div class="card">
+        <a href="https://claude.ai" target="_blank">Claude</a>
+        <p>Advanced AI assistant for reasoning and writing.</p>
+        <span class="tag">Chatbot</span>
+    </div>
+
+    <div class="card">
+        <a href="https://www.midjourney.com" target="_blank">Midjourney</a>
+        <p>AI image generation tool for creative visuals.</p>
+        <span class="tag">Image</span>
+    </div>
+
+    <div class="card">
+        <a href="https://www.perplexity.ai" target="_blank">Perplexity AI</a>
+        <p>AI-powered search engine for research.</p>
+        <span class="tag">Search</span>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+function filterTools() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let cards = document.getElementsByClassName("card");
+
+    for (let i = 0; i < cards.length; i++) {
+        let text = cards[i].innerText.toLowerCase();
+        cards[i].style.display = text.includes(input) ? "block" : "none";
+    }
+}
+</script>
+
+</body>
+</html>
